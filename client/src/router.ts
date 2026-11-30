@@ -8,7 +8,7 @@ import { api, GalatApi } from './api.ts';
 import MasukPeserta from './halaman/MasukPeserta.vue';
 import UjianPeserta from './halaman/UjianPeserta.vue';
 
-export const NAMA_APLIKASI = 'Ujian';
+export const NAMA_APLIKASI = 'Ujian by Namla';
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -53,8 +53,9 @@ router.beforeEach(async (tujuan) => {
   }
 });
 
-// Judul tab: "Ujian" atau "Ujian | Penilaian" (pemisah | sesuai permintaan pemilik 22 Nov).
+// Judul tab: "Ujian by Namla" atau "Ujian | Penilaian" (pemisah | sesuai permintaan pemilik 22 Nov). Halaman
+// bernama memakai "Ujian" saja supaya nama halamannya tidak terpotong di tab yang sempit.
 router.afterEach((tujuan) => {
   const judul = typeof tujuan.meta.judul === 'string' ? tujuan.meta.judul : '';
-  document.title = judul ? `${NAMA_APLIKASI} | ${judul}` : NAMA_APLIKASI;
+  document.title = judul ? `Ujian | ${judul}` : NAMA_APLIKASI;
 });
